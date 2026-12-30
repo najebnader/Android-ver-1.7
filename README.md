@@ -2,6 +2,12 @@
 
 An Android app that solves equations and draws the result. Written in Kotlin with Jetpack Compose.
 
+## Download for Android
+
+**[⬇ Download EquationSolver-1.7.apk](https://github.com/najebnader/Android-ver-1.7/raw/download/EquationSolver-1.7.apk)** (10 MB)
+
+Open the file on your phone and press **Install**. It needs Android 7.0 or newer. The app is not from Google Play, so the phone first asks you to allow installing from your browser or file manager.
+
 ## What it solves
 
 | Page | Examples |
