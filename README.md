@@ -18,6 +18,10 @@ The version before it is still here: [EquationSolver-1.7.apk](https://github.com
 |:---:|:---:|:---:|:---:|
 | **Functions f, g**<br><img src="docs/functions.png" width="200" alt="A parabola and a line that meet at x = -1 and x = 3"> | **Integrals**<br><img src="docs/integrals.png" width="200" alt="The area under sin(x) from 0 to pi, which is 2"> | **Differential equations**<br><img src="docs/differential_equations.png" width="200" alt="The solution of y' = y(1 - y) with its slope field"> | **Geometry**<br><img src="docs/geometry.png" width="200" alt="A cylinder with r = 3 and h = 6, its areas and its volume"> |
 
+**More of the page Complex numbers:** its keypad, a quadratic equation, the cube roots of 8, the menu of symbols, and a power of 1 + i.
+
+<img src="docs/complex_numbers_more.png" alt="Five screens: the keypad with z, i and the conjugate; z^2 + 2z + 5 = 0; z^3 = 8 on a circle; the Symbols menu; (1+i)^3 = -2 + 2i">
+
 The pictures were taken on a virtual phone.
 
 ## What it solves
