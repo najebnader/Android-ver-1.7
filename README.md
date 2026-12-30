@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="110" alt="App icon: x = ? above a curve that crosses a line at two points">
+
 # Equation Solver for Android V 1.8
 
 An Android app that solves equations and draws the result. Written in Kotlin with Jetpack Compose.
@@ -9,6 +11,14 @@ An Android app that solves equations and draws the result. Written in Kotlin wit
 Open the file on your phone and press **Install**. It needs Android 7.0 or newer. The app is not from Google Play, so the phone first asks you to allow installing from your browser or file manager.
 
 The version before it is still here: [EquationSolver-1.7.apk](https://github.com/najebnader/Android-ver-1.7/raw/download/EquationSolver-1.7.apk) and [its code](https://github.com/najebnader/Android-ver-1.7/tree/e270938ec30bd9ded4ac7447d825c2c2f6d3ec02).
+
+## Pictures
+
+| **Equations**<br><img src="docs/equations.png" width="200" alt="x^3 - 6x^2 + 11x - 6 = 0 with its curve and the solutions 1, 2 and 3"> | **Two equations**<br><img src="docs/two_equations.png" width="200" alt="A circle and a line that meet at (-4, -3) and (3, 4)"> | **Three equations**<br><img src="docs/three_equations.png" width="200" alt="Three planes in 3D that meet at (1, 2, 3)"> | **Complex numbers**<br><img src="docs/complex_numbers.png" width="200" alt="The six solutions of z^6 = 1 on a circle"> |
+|:---:|:---:|:---:|:---:|
+| **Functions f, g**<br><img src="docs/functions.png" width="200" alt="A parabola and a line that meet at x = -1 and x = 3"> | **Integrals**<br><img src="docs/integrals.png" width="200" alt="The area under sin(x) from 0 to pi, which is 2"> | **Differential equations**<br><img src="docs/differential_equations.png" width="200" alt="The solution of y' = y(1 - y) with its slope field"> | **Geometry**<br><img src="docs/geometry.png" width="200" alt="A cylinder with r = 3 and h = 6, its areas and its volume"> |
+
+The pictures were taken on a virtual phone.
 
 ## What it solves
 
