@@ -18,9 +18,27 @@ The version before it is still here: [EquationSolver-1.7.apk](https://github.com
 |:---:|:---:|:---:|:---:|
 | **Functions f, g**<br><img src="docs/functions.png" width="200" alt="A parabola and a line that meet at x = -1 and x = 3"> | **Integrals**<br><img src="docs/integrals.png" width="200" alt="The area under sin(x) from 0 to pi, which is 2"> | **Differential equations**<br><img src="docs/differential_equations.png" width="200" alt="The solution of y' = y(1 - y) with its slope field"> | **Geometry**<br><img src="docs/geometry.png" width="200" alt="A cylinder with r = 3 and h = 6, its areas and its volume"> |
 
-**More of the page Complex numbers:** its keypad, a quadratic equation, the cube roots of 8, the menu of symbols, and a power of 1 + i.
+### More of the page Complex numbers
 
-<img src="docs/complex_numbers_more.png" alt="Five screens: the keypad with z, i and the conjugate; z^2 + 2z + 5 = 0; z^3 = 8 on a circle; the Symbols menu; (1+i)^3 = -2 + 2i">
+**1.** The keypad, with `z`, `i`, the conjugate `z̄` and the angle sign `∠`
+
+<img src="docs/complex_1_keypad.png" width="300" alt="The keypad of the page Complex numbers">
+
+**2.** A quadratic equation: `z^2 + 2z + 5 = 0`
+
+<img src="docs/complex_2_quadratic.png" width="300" alt="The solutions -1 + 2i and -1 - 2i, with the steps">
+
+**3.** The cube roots of 8: `z^3 = 8`
+
+<img src="docs/complex_3_cube_roots.png" width="300" alt="Three solutions on a circle: 2, -1 + 1.73i and -1 - 1.73i">
+
+**4.** The menu **Symbols**, with a drawing next to each example
+
+<img src="docs/complex_4_symbols.png" width="300" alt="Eight examples: conjugate, circle, line, ellipse, real part, imaginary part, angle">
+
+**5.** A power of a complex number: `(1+i)^3`
+
+<img src="docs/complex_5_power.png" width="300" alt="The answer -2 + 2i with its size, angle and polar form">
 
 The pictures were taken on a virtual phone.
 
