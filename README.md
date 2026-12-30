@@ -1,1 +1,35 @@
-# Android-ver-1.7
+# Equation Solver for Android V 1.7
+
+An Android app that solves equations and draws the result. Written in Kotlin with Jetpack Compose.
+
+## What it solves
+
+| Page | Examples |
+|---|---|
+| Equations | `x^2 - 5x + 6 = 0`, `2^x = 8`, `sin(x) = 0.5` |
+| Two equations | `x + y = 5, x - y = 1`, a line and a circle, two parabolas |
+| Complex numbers | `(3+4i)*(1-2i)`, `z^3 = 8`, `\|z-1\| = 2` |
+| Functions f, g | the inverse function, `f(g(x))`, where `f(x) = g(x)` |
+| Integrals | `x*e^x`, the area under `x^2` from 0 to 3 |
+| Differential equations | `y'+2y=e^x`, `y''+4y=0`, with or without a start value |
+| Geometry | 8 plane shapes and 8 solids: sides, area, volume |
+
+Each page has its own keypad, so the phone keyboard is not needed. The equation pages also have menus of ready examples and a slider that changes any number, and the answer and the drawing change with it.
+
+## Open and run
+
+You need Android Studio. The app runs on Android 7.0 (API 24) or newer.
+
+1. In Android Studio choose **File → New → Project from Version Control**.
+2. Paste `https://github.com/najebnader/Android-ver-1.7.git` and click **Clone**.
+3. Wait for Gradle to finish, then click **Run**.
+
+To build the APK from a terminal (JDK 17 or newer and the Android SDK):
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+The file is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+The code is in `app/src/main/java/com/example/solver`.
