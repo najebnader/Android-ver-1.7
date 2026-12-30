@@ -73,7 +73,8 @@ class Answer(
     val curves: List<Curve> = listOf(),
     val dots: List<Pair<Double, Double>> = listOf(),
     val view: View? = null,
-    val complex: Boolean = false
+    val complex: Boolean = false,
+    val scene: Scene? = null
 )
 
 fun solve(text: String): Answer {

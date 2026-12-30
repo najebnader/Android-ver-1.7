@@ -65,6 +65,27 @@ val mixed = mapOf(
     "Absolute value" to "y = abs(x-1), x + 2y = 7"
 )
 
+val flats = mapOf(
+    "One point" to "x + y + z = 6, 2x - y + z = 3, x + 2y - z = 2",
+    "Fractions" to "2x + y - z = 1, x - 3y + 2z = 4, 3x + y + z = 5",
+    "Easy steps" to "x + y + z = 6, y + z = 5, z = 3",
+    "Two letters each" to "x + y = 3, y + z = 5, x + z = 4",
+    "A line of solutions" to "x + y + z = 6, x - y = 0, 2x + z = 6",
+    "Parallel planes" to "x + y + z = 1, x + y + z = 4, x - y = 0",
+    "No common point" to "x + y = 2, y + z = 3, x - z = 4",
+    "The same plane" to "x + y + z = 2, 2x + 2y + 2z = 4, 3x + 3y + 3z = 6"
+)
+
+val surfaces = mapOf(
+    "Sphere and two planes" to "x^2 + y^2 + z^2 = 14, x + y + z = 6, x - y = -1",
+    "Plane touches sphere" to "x^2 + y^2 + z^2 = 3, x + y + z = 3, x = y",
+    "Three spheres" to "x^2 + y^2 + z^2 = 9, (x-2)^2 + y^2 + z^2 = 9, x^2 + (y-2)^2 + z^2 = 9",
+    "Cylinder" to "x^2 + y^2 = 4, z = x, y = 1",
+    "Bowl and planes" to "z = x^2 + y^2, z = 4, y = x",
+    "Sum squares product" to "x + y + z = 6, x^2 + y^2 + z^2 = 14, x*y*z = 6",
+    "Three products" to "x*y = 2, y*z = 6, x*z = 3"
+)
+
 val calculations = mapOf(
     "Product" to "(3+4i)*(1-2i)",
     "Division" to "(2+i)/(1-i)",

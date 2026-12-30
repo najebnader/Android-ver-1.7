@@ -14,12 +14,18 @@ import kotlinx.coroutines.withContext
 @Composable
 fun Picture(item: String, solve: () -> Answer) {
     val answer by produceState(Answer(""), item) { value = withContext(Dispatchers.Default) { solve() } }
+    val parts = remember(answer) { answer.scene?.let { partsOf(it, it.box, 5, 14) } ?: listOf() }
     val view = remember(answer) {
         val v = viewOf(answer)
         val more = if (v == null || answer.curves.isEmpty() && !answer.complex) 0.0 else (v.right - v.left) / 8
         if (v == null) null else View(v.left - more, v.right + more, v.low, v.high)
     }
     Canvas(Modifier.padding(vertical = 4.dp).size(84.dp, 56.dp).clipToBounds()) {
+        val scene = answer.scene
+        if (scene != null) {
+            drawRect(Color(0xFFF7F7F7))
+            drawSpace(scene, scene.box, parts, firstTurn(scene), 0.42, 1.0, null)
+        }
         if (view == null) return@Canvas
         fun place(x: Double, y: Double) = Offset(
             ((x - view.left) / (view.right - view.left) * size.width).toFloat(),

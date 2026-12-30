@@ -21,14 +21,7 @@ class Equation(val number: Int, val left: Node, val right: Node) : Flat(plane(mi
 
     fun alone(letter: Char): Node? {
         fun value(p: Point, v: Double) = if (letter == 'y') f.at(p.first, v) else f.at(v, p.second)
-        val fits = spots.filter { value(it, 0.0).isFinite() }
-        if (fits.size < 3) return null
-        val size = value(fits[0], 1.0) - value(fits[0], 0.0)
-        if (size == 0.0 || !size.isFinite()) return null
-        for (p in fits) for (v in listOf(-6.3, -1.0, 0.4, 1.0, 5.2)) {
-            val start = value(p, 0.0)
-            if (!(abs(value(p, v) - start - v * size) < 1e-9 * (1 + abs(start) + abs(v * size)))) return null
-        }
+        val size = steady { n, v -> value(spots[n], v) } ?: return null
         val rest = if (letter == 'y') put(all, 'y', zero) else putX(all, zero)
         return gather(open(tidy(times(Num(-1 / rounded(size)), rest))))
     }

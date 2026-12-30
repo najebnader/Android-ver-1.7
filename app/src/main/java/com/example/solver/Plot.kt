@@ -47,6 +47,7 @@ fun shows(view: View, best: View, answer: Answer): Boolean {
 
 @Composable
 fun Plot(answer: Answer, turn: Any = answer) {
+    if (answer.scene != null) return SpacePlot(answer.scene, turn)
     val best = viewOf(answer) ?: return
     val f = answer.f ?: { Double.NaN }
     val half = answer.half

@@ -1,12 +1,14 @@
-# Equation Solver for Android V 1.7
+# Equation Solver for Android V 1.8
 
 An Android app that solves equations and draws the result. Written in Kotlin with Jetpack Compose.
 
 ## Download for Android
 
-**[⬇ Download EquationSolver-1.7.apk](https://github.com/najebnader/Android-ver-1.7/raw/download/EquationSolver-1.7.apk)** (10 MB)
+**[⬇ Download EquationSolver-1.8.apk](https://github.com/najebnader/Android-ver-1.7/raw/download/EquationSolver-1.8.apk)** (10 MB)
 
 Open the file on your phone and press **Install**. It needs Android 7.0 or newer. The app is not from Google Play, so the phone first asks you to allow installing from your browser or file manager.
+
+The version before it is still here: [EquationSolver-1.7.apk](https://github.com/najebnader/Android-ver-1.7/raw/download/EquationSolver-1.7.apk) and [its code](https://github.com/najebnader/Android-ver-1.7/tree/e270938ec30bd9ded4ac7447d825c2c2f6d3ec02).
 
 ## What it solves
 
@@ -14,6 +16,7 @@ Open the file on your phone and press **Install**. It needs Android 7.0 or newer
 |---|---|
 | Equations | `x^2 - 5x + 6 = 0`, `2^x = 8`, `sin(x) = 0.5` |
 | Two equations | `x + y = 5, x - y = 1`, a line and a circle, two parabolas |
+| Three equations | `x + y + z = 6, 2x - y + z = 3, x + 2y - z = 2`, a sphere and two planes, with a 3D drawing that a finger turns |
 | Complex numbers | `(3+4i)*(1-2i)`, `z^3 = 8`, `\|z-1\| = 2` |
 | Functions f, g | the inverse function, `f(g(x))`, where `f(x) = g(x)` |
 | Integrals | `x*e^x`, the area under `x^2` from 0 to 3 |
