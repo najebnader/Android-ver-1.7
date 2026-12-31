@@ -36,7 +36,8 @@ fun SpacePlot(scene: Scene, turn: Any) {
 
     LaunchedEffect(scene) {
         val lost = scene.dots.any { scene.box.holds(it) && !box.holds(it) } || scene.dots.isEmpty() && parts.map { it.number }.toSet().size < scene.surfaces.size
-        if (lost || scene.box.half > 2 * box.half || scene.box.half < box.half / 3) box = scene.box
+        val out = scene.sticks.any { !box.holds(it.to) } || scene.solids.any { s -> s.points.any { !box.holds(it) } }
+        if (lost || out || scene.box.half > 2 * box.half || scene.box.half < box.half / 3) box = scene.box
     }
     val touch = Modifier.pointerInput(turn) {
         detectTransformGestures { _, pan, pinch, _ ->
@@ -99,6 +100,8 @@ fun DrawScope.drawSpace(scene: Scene, box: Box, parts: List<Patch>, around: Doub
         }
         if (ends.size == 2) drawLine(Color.Red, place(ends[0]), place(ends[1]), thin * 4, StrokeCap.Round)
     }
+    val zero = place(Spot(0.0, 0.0, 0.0))
+    for (s in scene.sticks) drawArrow(zero, place(s.to), paints[s.color], if (pen == null) 4f else 6f + thicker(s.color))
     val dots = scene.dots.filter { box.holds(it) }
     for (p in dots) drawCircle(Color.Red, if (pen == null) 3.dp.toPx() else 5.dp.toPx(), place(p))
     if (pen == null) return
@@ -132,6 +135,7 @@ fun DrawScope.drawSpace(scene: Scene, box: Box, parts: List<Patch>, around: Doub
     scaleLine("y", axes[1], corner(a, 0, c))
     scaleLine("z", axes[2], corner(d, e, 0))
 
+    for (s in scene.sticks) if (s.name != "") label(pen, s.name, place(s.to), zero, paints[s.color])
     val used = mutableListOf<Rect>()
     val fine = 10.0.pow(floor(log10(box.half / 150)))
     if (dots.size <= 6) for (p in dots) {

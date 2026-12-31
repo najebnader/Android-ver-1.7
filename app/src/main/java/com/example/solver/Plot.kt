@@ -39,6 +39,8 @@ fun shows(view: View, best: View, answer: Answer): Boolean {
     if (answer.roots.any { it in best.left..best.right && it !in view.left..view.right }) return false
     fun holds(v: View, p: Pair<Double, Double>) = p.first in v.left..v.right && p.second in v.low..v.high
     if (answer.dots.any { holds(best, it) && !holds(view, it) }) return false
+    val ends = answer.arrows.map { it.to } + answer.shades.flatMap { it.points }
+    if (ends.isNotEmpty() && (ends.any { !holds(view, it) } || view.right - view.left > 4 * (best.right - best.left))) return false
     if (answer.curves.isNotEmpty() && answer.dots.isEmpty()) return answer.curves.all { outline(it.plane, view, 20, 20).size > 3 }
     val f = answer.f ?: return true
     val inside = (0..40).count { f(view.left + it * (view.right - view.left) / 40) in view.low..view.high }
@@ -48,6 +50,7 @@ fun shows(view: View, best: View, answer: Answer): Boolean {
 @Composable
 fun Plot(answer: Answer, turn: Any = answer) {
     if (answer.scene != null) return SpacePlot(answer.scene, turn)
+    if (answer.grids.isNotEmpty()) return GridPlot(answer.grids)
     val best = viewOf(answer) ?: return
     val f = answer.f ?: { Double.NaN }
     val half = answer.half
@@ -92,7 +95,7 @@ fun Plot(answer: Answer, turn: Any = answer) {
         }
     }
 
-    val shape = if (answer.curves.isEmpty() && !answer.complex) Modifier.fillMaxWidth().height(300.dp) else Modifier.widthIn(max = 430.dp).fillMaxWidth().aspectRatio(1.2f)
+    val shape = if (answer.curves.isEmpty() && !answer.complex && answer.arrows.isEmpty()) Modifier.fillMaxWidth().height(300.dp) else Modifier.widthIn(max = 430.dp).fillMaxWidth().aspectRatio(1.2f)
     Canvas(shape.clipToBounds().then(touch)) {
         fun px(x: Double) = ((x - left) / (right - left) * size.width).toFloat()
         fun py(y: Double) = ((high - y) / (high - low) * size.height).toFloat()
@@ -161,6 +164,7 @@ fun Plot(answer: Answer, turn: Any = answer) {
             if (low < 0 && high > 0) drawText(re, topLeft = Offset(size.width - re.size.width - 4f, py(0.0) + 4f))
             if (left < 0 && right > 0) drawText(pen.measure("Im", small), topLeft = Offset(px(0.0) + 6f, 2f))
         }
+        drawArrows(answer, pen) { (x, y) -> Offset(px(x), py(y)) }
         val dots = answer.dots.filter { (x, y) -> x in left..right && y in low..high }
         val fine = 10.0.pow(floor(log10((right - left) / 300)))
         val used = mutableListOf<Rect>()

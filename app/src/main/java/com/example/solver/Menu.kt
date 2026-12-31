@@ -194,6 +194,50 @@ val withStart = mapOf(
     "No formula" to "y'=x-y^2, 0, 1"
 )
 
+val matrixMenus = listOf(
+    "A and B" to mapOf(
+        "Add" to "A + B | 2 1; 0 3 | 1 2; 2 1",
+        "Subtract" to "A − B | 4 1; 1 3 | 1 2; -1 1",
+        "Multiply" to "A × B | 2 1; 1 3 | 1 -1; 2 1",
+        "Divide" to "A ÷ B | 4 7; 2 6 | 1 2; 1 1",
+        "Multiply different sizes" to "A × B | 1 2 3; 4 5 6 | 7 8; 9 10; 11 12",
+        "Row times column" to "A × B | 1 2 3 | 4; 5; 6",
+        "Turn by 90°" to "A × B | 0 -1; 1 0 | 3 1; 1 2",
+        "Divide by a number" to "A ÷ B | 4 8; 6 2 | 2",
+        "Multiply 3 × 3" to "A × B | 1 0 1; 0 2 0; 1 0 2 | 2 1 0; 0 1 1; 1 0 1",
+        "Divide 3 × 3" to "A ÷ B | 3 1 2; 1 4 1; 2 1 3 | 1 1 0; 0 1 1; 1 0 1",
+        "Cannot divide" to "A ÷ B | 1 2; 3 4 | 1 2; 2 4"
+    ),
+    "One matrix" to mapOf(
+        "Determinant" to "det A | 3 1; 1 2",
+        "Determinant 3 × 3" to "det A | 2 0 1; 1 3 0; 0 1 2",
+        "Determinant 4 × 4" to "det A | 1 2 0 1; 0 1 3 0; 2 0 1 1; 1 1 0 2",
+        "Inverse" to "A⁻¹ | 2 1; 5 3",
+        "Inverse 3 × 3" to "A⁻¹ | 2 1 0; 1 2 1; 0 1 2",
+        "No inverse" to "A⁻¹ | 1 2; 2 4",
+        "Transpose" to "Aᵀ | 1 2 3; 4 5 6",
+        "Square of A" to "A² | 1 1; -1 2",
+        "Rank" to "Rank | 1 2 3; 2 4 6; 1 0 1",
+        "Eigenvalues λ" to "λ | 2 1; 1 2",
+        "Eigenvalues 3 × 3" to "λ | 2 0 0; 0 3 4; 0 4 9",
+        "Imaginary eigenvalues" to "λ | 0 -1; 1 0"
+    ),
+    "Types" to mapOf(
+        "Row" to "Type | 1 2 3 4",
+        "Column" to "Type | 1; 2; 3",
+        "Rectangular" to "Type | 1 2 3; 4 5 6",
+        "Square" to "Type | 1 2 3; 4 5 6; 7 8 9",
+        "Zero" to "Type | 0 0 0; 0 0 0; 0 0 0",
+        "Identity" to "Type | 1 0 0; 0 1 0; 0 0 1",
+        "Diagonal" to "Type | 1 0 0; 0 2 0; 0 0 3",
+        "Scalar" to "Type | 4 0 0; 0 4 0; 0 0 4",
+        "Upper triangular" to "Type | 1 2 3; 0 4 5; 0 0 6",
+        "Lower triangular" to "Type | 1 0 0; 2 3 0; 4 5 6",
+        "Symmetric" to "Type | 1 2 3; 2 4 5; 3 5 6",
+        "Skew-symmetric" to "Type | 0 2 -3; -2 0 4; 3 -4 0"
+    )
+)
+
 @Composable
 fun Menu(title: String, items: List<String>, picture: @Composable ((String) -> Unit)? = null, onPick: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }

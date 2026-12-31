@@ -26,6 +26,10 @@ fun Picture(item: String, solve: () -> Answer) {
             drawRect(Color(0xFFF7F7F7))
             drawSpace(scene, scene.box, parts, firstTurn(scene), 0.42, 1.0, null)
         }
+        if (answer.grids.isNotEmpty()) {
+            val cell = minOf(14.dp.toPx(), size.height / answer.grids.maxOf { it.matrix.high } - 2f, (size.width - 6.dp.toPx() * (answer.grids.size - 1)) / answer.grids.sumOf { it.matrix.wide } - 1f)
+            drawGrids(answer.grids, cell, 6.dp.toPx(), (size.height - cell * answer.grids.maxOf { it.matrix.high }) / 2, null)
+        }
         if (view == null) return@Canvas
         fun place(x: Double, y: Double) = Offset(
             ((x - view.left) / (view.right - view.left) * size.width).toFloat(),
@@ -55,6 +59,7 @@ fun Picture(item: String, solve: () -> Answer) {
             else for (p in outline(one.plane, view, 42, 28)) drawLine(color, place(p.x1, p.y1), place(p.x2, p.y2), 4f)
         }
         if (answer.complex && answer.curves.size < 2) for ((x, y) in answer.dots) drawLine(Color(0xFF7E57C2), place(0.0, 0.0), place(x, y), 3f)
+        drawArrows(answer, null) { (x, y) -> place(x, y) }
         for ((x, y) in answer.dots) drawCircle(Color.Red, 3.dp.toPx(), place(x, y))
         for (r in answer.roots) {
             if (r in view.left..view.right) drawCircle(Color.Red, 3.dp.toPx(), place(r, answer.level?.invoke(r) ?: 0.0))

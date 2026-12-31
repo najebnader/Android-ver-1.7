@@ -76,13 +76,6 @@ fun Numbers(titles: List<String>, texts: List<String>, apart: Boolean = false, o
     if (all.isEmpty()) return
     val now = if (picked in all.indices) picked else max(all.indexOfFirst { !it.second.power }, 0)
     val (field, place) = all[now]
-    var limit by remember(now) { mutableStateOf(limitFor(place.value)) }
-    val lowest = if (place.power && place.value >= 0) 0.0 else -limit
-
-    fun put(value: Double) {
-        limit = max(limit, limitFor(value))
-        onChange(field, change(texts[field], place, value))
-    }
 
     val groups = if (apart) texts.indices.map { listOf(it) } else listOf(texts.indices.toList())
     var i = 0
@@ -104,18 +97,33 @@ fun Numbers(titles: List<String>, texts: List<String>, apart: Boolean = false, o
             }
         }
     }
+    Mover(now, place.value, if (place.power) 1.0 else 0.0, place.power && place.value >= 0) {
+        onChange(field, change(texts[field], place, it))
+    }
+}
+
+@Composable
+fun Mover(id: Any, value: Double, step: Double, positive: Boolean = false, onValue: (Double) -> Unit) {
+    var limit by remember(id) { mutableStateOf(limitFor(value)) }
+    val lowest = if (positive) 0.0 else -limit
+
+    fun put(next: Double) {
+        limit = max(limit, limitFor(next))
+        onValue(next)
+    }
+
     Row(verticalAlignment = Alignment.CenterVertically) {
-        FilledTonalButton(onClick = { put(if (lowest == 0.0) max(ceil(place.value) - 1, 0.0) else ceil(place.value) - 1) }, contentPadding = PaddingValues(0.dp)) { Text("−") }
+        FilledTonalButton(onClick = { put(max(ceil(value) - 1, if (positive) 0.0 else -1e9)) }, contentPadding = PaddingValues(0.dp)) { Text("−") }
         Slider(
-            value = place.value.toFloat(),
+            value = value.toFloat(),
             onValueChange = {
-                val step = if (place.power) 1.0 else limit / 100
-                val value = round(it / step) * step
-                if (value != place.value) put(value)
+                val size = if (step > 0) step else limit / 100
+                val next = round(it / size) * size
+                if (next != value) put(next)
             },
             modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
             valueRange = lowest.toFloat()..limit.toFloat()
         )
-        FilledTonalButton(onClick = { put(floor(place.value) + 1) }, contentPadding = PaddingValues(0.dp)) { Text("+") }
+        FilledTonalButton(onClick = { put(floor(value) + 1) }, contentPadding = PaddingValues(0.dp)) { Text("+") }
     }
 }

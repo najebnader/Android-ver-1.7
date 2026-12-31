@@ -41,7 +41,14 @@ class Surface(val f: Space, val across: Spot?, val level: Double, val number: In
 class Box(val middle: Spot, val half: Double) {
     fun holds(p: Spot) = maxOf(abs(p.x - middle.x), abs(p.y - middle.y), abs(p.z - middle.z)) <= half
 }
-class Scene(val surfaces: List<Surface>, val dots: List<Spot>, val line: Pair<Spot, Spot>?, val box: Box)
+class Scene(
+    val surfaces: List<Surface>,
+    val dots: List<Spot>,
+    val line: Pair<Spot, Spot>?,
+    val box: Box,
+    val solids: List<Patch> = listOf(),
+    val sticks: List<Stick> = listOf()
+)
 
 class Patch(val points: List<Spot>, val number: Int, val across: Spot? = null, val level: Double = 0.0)
 
@@ -72,7 +79,7 @@ fun sheet(across: Spot, level: Double, box: Box): List<Spot> {
 val axes = listOf(Spot(1.0, 0.0, 0.0), Spot(0.0, 1.0, 0.0), Spot(0.0, 0.0, 1.0))
 
 fun partsOf(scene: Scene, box: Box, slices: Int, cells: Int): List<Patch> {
-    val list = mutableListOf<Patch>()
+    val list = scene.solids.toMutableList()
     val (x, y, z) = listOf(box.middle.x, box.middle.y, box.middle.z)
     val h = box.half
     for (s in scene.surfaces) {

@@ -74,7 +74,10 @@ class Answer(
     val dots: List<Pair<Double, Double>> = listOf(),
     val view: View? = null,
     val complex: Boolean = false,
-    val scene: Scene? = null
+    val scene: Scene? = null,
+    val arrows: List<Arrow> = listOf(),
+    val shades: List<Shade> = listOf(),
+    val grids: List<Named> = listOf()
 )
 
 fun solve(text: String): Answer {

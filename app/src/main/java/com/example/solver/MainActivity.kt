@@ -31,12 +31,13 @@ fun App() {
     var page by rememberSaveable { mutableStateOf("Equations") }
     val saved = rememberSaveableStateHolder()
     Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Menu(page, listOf("Equations", "Two equations", "Three equations", "Complex numbers", "Functions f, g", "Integrals", "Differential equations", "Geometry")) { page = it }
+        Menu(page, listOf("Equations", "Two equations", "Three equations", "Matrices", "Complex numbers", "Functions f, g", "Integrals", "Differential equations", "Geometry")) { page = it }
         saved.SaveableStateProvider(page) {
             when (page) {
                 "Equations" -> EquationsPage()
                 "Two equations" -> TwoPage()
                 "Three equations" -> ThreePage()
+                "Matrices" -> MatrixPage()
                 "Complex numbers" -> ComplexPage()
                 "Functions f, g" -> FunctionsPage()
                 "Integrals" -> IntegralPage()
