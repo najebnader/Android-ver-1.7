@@ -17,7 +17,7 @@ fun Picture(item: String, solve: () -> Answer) {
     val parts = remember(answer) { answer.scene?.let { partsOf(it, it.box, 5, 14) } ?: listOf() }
     val view = remember(answer) {
         val v = viewOf(answer)
-        val more = if (v == null || answer.curves.isEmpty() && !answer.complex) 0.0 else (v.right - v.left) / 8
+        val more = if (v == null || answer.curves.isEmpty() && !answer.complex && answer.arrows.isEmpty() && answer.marks.isEmpty()) 0.0 else (v.right - v.left) / 8
         if (v == null) null else View(v.left - more, v.right + more, v.low, v.high)
     }
     Canvas(Modifier.padding(vertical = 4.dp).size(84.dp, 56.dp).clipToBounds()) {
@@ -60,6 +60,7 @@ fun Picture(item: String, solve: () -> Answer) {
         }
         if (answer.complex && answer.curves.size < 2) for ((x, y) in answer.dots) drawLine(Color(0xFF7E57C2), place(0.0, 0.0), place(x, y), 3f)
         drawArrows(answer, null) { (x, y) -> place(x, y) }
+        drawMarks(answer.marks, view, null)
         for ((x, y) in answer.dots) drawCircle(Color.Red, 3.dp.toPx(), place(x, y))
         for (r in answer.roots) {
             if (r in view.left..view.right) drawCircle(Color.Red, 3.dp.toPx(), place(r, answer.level?.invoke(r) ?: 0.0))

@@ -47,10 +47,8 @@ fun drawFlat(list: List<Named>, still: List<Pair<List<Double>, String>>): Answer
     for ((v, name) in still) (far * 0.8 / hypot(v[0], v[1])).let { arrows += Arrow(v[0] * it to v[1] * it, 0, name) }
 
     val points = shades.flatMap { it.points } + arrows.map { it.to } + (0.0 to 0.0)
-    val x = (points.minOf { it.first } + points.maxOf { it.first }) / 2
-    val y = (points.minOf { it.second } + points.maxOf { it.second }) / 2
-    val high = maxOf(points.maxOf { it.second } - y, (points.maxOf { it.first } - x) / 1.2, 0.5) * 1.25
-    return Answer("", half = high * 1.2, arrows = arrows, shades = shades, view = View(x - high * 1.2, x + high * 1.2, y - high, y + high))
+    val view = viewAround(points)
+    return Answer("", half = (view.right - view.left) / 2, arrows = arrows, shades = shades, view = view)
 }
 
 fun drawSolid(list: List<Named>, still: List<Pair<List<Double>, String>>): Answer {

@@ -1,7 +1,10 @@
 package com.example.solver
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -39,7 +42,7 @@ fun shows(view: View, best: View, answer: Answer): Boolean {
     if (answer.roots.any { it in best.left..best.right && it !in view.left..view.right }) return false
     fun holds(v: View, p: Pair<Double, Double>) = p.first in v.left..v.right && p.second in v.low..v.high
     if (answer.dots.any { holds(best, it) && !holds(view, it) }) return false
-    val ends = answer.arrows.map { it.to } + answer.shades.flatMap { it.points }
+    val ends = answer.arrows.map { it.to } + answer.shades.flatMap { it.points } + answer.marks.flatMap { it.points }
     if (ends.isNotEmpty() && (ends.any { !holds(view, it) } || view.right - view.left > 4 * (best.right - best.left))) return false
     if (answer.curves.isNotEmpty() && answer.dots.isEmpty()) return answer.curves.all { outline(it.plane, view, 20, 20).size > 3 }
     val f = answer.f ?: return true
@@ -48,7 +51,7 @@ fun shows(view: View, best: View, answer: Answer): Boolean {
 }
 
 @Composable
-fun Plot(answer: Answer, turn: Any = answer) {
+fun Plot(answer: Answer, turn: Any = answer, grips: List<Grip> = listOf(), onDrag: (Map<String, Double>) -> Unit = {}) {
     if (answer.scene != null) return SpacePlot(answer.scene, turn)
     if (answer.grids.isNotEmpty()) return GridPlot(answer.grids)
     val best = viewOf(answer) ?: return
@@ -60,8 +63,13 @@ fun Plot(answer: Answer, turn: Any = answer) {
     var low by remember(turn) { mutableStateOf(best.low) }
     var high by remember(turn) { mutableStateOf(best.high) }
 
-    LaunchedEffect(answer) {
-        if (shows(View(left, right, low, high), best, answer)) return@LaunchedEffect
+    var held by remember(turn) { mutableStateOf(false) }
+    val gripsNow by rememberUpdatedState(grips)
+    val dragNow by rememberUpdatedState(onDrag)
+
+    LaunchedEffect(answer, held) {
+        val (dx, dy) = if (grips.isEmpty()) 0.0 to 0.0 else (right - left) / 20 to (high - low) / 20
+        if (held || shows(View(left + dx, right - dx, low + dy, high - dy), best, answer)) return@LaunchedEffect
         left = best.left
         right = best.right
         low = best.low
@@ -95,8 +103,31 @@ fun Plot(answer: Answer, turn: Any = answer) {
         }
     }
 
-    val shape = if (answer.curves.isEmpty() && !answer.complex && answer.arrows.isEmpty()) Modifier.fillMaxWidth().height(300.dp) else Modifier.widthIn(max = 430.dp).fillMaxWidth().aspectRatio(1.2f)
-    Canvas(shape.clipToBounds().then(touch)) {
+    val hold = if (grips.isEmpty()) Modifier else Modifier.pointerInput(turn) {
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            val wide = right - left
+            val tall = high - low
+            fun place(p: Point) = Offset(((p.first - left) / wide * size.width).toFloat(), ((high - p.second) / tall * size.height).toFloat())
+            val i = gripsNow.indices.minBy { (place(gripsNow[it].at) - down.position).getDistance() }
+            val gap = place(gripsNow[i].at) - down.position
+            if (gap.getDistance() > 32.dp.toPx()) return@awaitEachGesture
+            down.consume()
+            held = true
+            val step = niceStep(wide / 10)
+            drag(down.id) { finger ->
+                finger.consume()
+                val at = finger.position + gap
+                val x = left + at.x.coerceIn(0f, size.width.toFloat()) / size.width * wide
+                val y = high - at.y.coerceIn(0f, size.height.toFloat()) / size.height * tall
+                if (i in gripsNow.indices) dragNow(gripsNow[i].change(round(x / step) * step to round(y / step) * step))
+            }
+            held = false
+        }
+    }
+
+    val shape = if (answer.curves.isEmpty() && !answer.complex && answer.arrows.isEmpty() && answer.marks.isEmpty()) Modifier.fillMaxWidth().height(300.dp) else Modifier.widthIn(max = 430.dp).fillMaxWidth().aspectRatio(1.2f)
+    Canvas(shape.clipToBounds().then(touch).then(hold)) {
         fun px(x: Double) = ((x - left) / (right - left) * size.width).toFloat()
         fun py(y: Double) = ((high - y) / (high - low) * size.height).toFloat()
 
@@ -165,6 +196,11 @@ fun Plot(answer: Answer, turn: Any = answer) {
             if (left < 0 && right > 0) drawText(pen.measure("Im", small), topLeft = Offset(px(0.0) + 6f, 2f))
         }
         drawArrows(answer, pen) { (x, y) -> Offset(px(x), py(y)) }
+        drawMarks(answer.marks, View(left, right, low, high), pen, grips.map { it.at })
+        for (grip in grips) Offset(px(grip.at.first), py(grip.at.second)).let {
+            drawCircle(Color.White, 10.dp.toPx(), it)
+            drawCircle(Color(0xFFD81B60), 7.dp.toPx(), it)
+        }
         val dots = answer.dots.filter { (x, y) -> x in left..right && y in low..high }
         val fine = 10.0.pow(floor(log10((right - left) / 300)))
         val used = mutableListOf<Rect>()

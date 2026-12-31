@@ -77,7 +77,8 @@ class Answer(
     val scene: Scene? = null,
     val arrows: List<Arrow> = listOf(),
     val shades: List<Shade> = listOf(),
-    val grids: List<Named> = listOf()
+    val grids: List<Named> = listOf(),
+    val marks: List<Mark> = listOf()
 )
 
 fun solve(text: String): Answer {

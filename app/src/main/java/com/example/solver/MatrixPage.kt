@@ -28,7 +28,7 @@ typealias Cells = List<List<String>>
 
 class Example(val op: String, val a: Cells, val b: Cells?)
 
-val matrixKeys = listOf("7", "8", "9", "⌫", "4", "5", "6", "−", "1", "2", "3", "÷", "0", ".", "Next")
+val boxKeys = listOf("7", "8", "9", "⌫", "4", "5", "6", "−", "1", "2", "3", "÷", "0", ".", "Next")
 
 fun cellsOf(text: String): Cells = text.split(";").map { it.trim().split(" ") }
 fun empty(high: Int, wide: Int, old: Cells = listOf()): Cells = List(high) { r -> List(wide) { c -> old.getOrNull(r)?.getOrNull(c) ?: "" } }
@@ -151,7 +151,7 @@ fun MatrixPage() {
             }) { Text("Clear") }
         }
         if (typing) {
-            Keypad(matrixKeys, 4) { type(it) }
+            Keypad(boxKeys, 4) { type(it) }
         } else {
             readRatio(now[row][column])?.let { v ->
                 Mover(Triple(inB, row, column), v.value, 1.0) { write(show(it, 6)) }

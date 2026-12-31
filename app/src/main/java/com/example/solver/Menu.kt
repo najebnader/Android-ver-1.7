@@ -194,6 +194,19 @@ val withStart = mapOf(
     "No formula" to "y'=x-y^2, 0, 1"
 )
 
+val special = mapOf(
+    "Distance with a root" to Ready("Distance", "1 1 3 2"),
+    "Outside the two points" to Ready("Section formula", "0 0 2 1 2 -1"),
+    "Vertical line" to Ready("Slope of a line", "2 1 2 5"),
+    "Flat line" to Ready("Slope of a line", "1 3 5 3"),
+    "Line that goes down" to Ready("Equation of a line", "-1/2 3"),
+    "Lines at 90°" to Ready("Angle between two lines", "2 -1/2"),
+    "Perpendicular lines" to Ready("Parallel and perpendicular", "2 1 -1/2 3"),
+    "Lines that only cross" to Ready("Parallel and perpendicular", "1 0 -2 3"),
+    "Point on the line" to Ready("Distance of a point from a line", "1 2 1 1 -3"),
+    "Three points on one line" to Ready("Area of a triangle", "0 0 2 1 4 2")
+)
+
 val matrixMenus = listOf(
     "A and B" to mapOf(
         "Add" to "A + B | 2 1; 0 3 | 1 2; 2 1",
